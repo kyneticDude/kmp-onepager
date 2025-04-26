@@ -1,0 +1,245 @@
+/*!
+ * Theme Name: Default
+ * Package : DashLite
+ * Author: Softnio
+ * Author URI: http://themeforest.net/user/softnio
+ * Version	 :	1.0.0
+ * Updated	 :	07.08.2020
+**/
+
+/* 
+Navigation
+- Header
+- Logo
+- Footer
+*/
+
+/* Overrides */
+.wpas-login-register .wpas-form {
+    float: none;
+    width: 100%;
+}
+/* end Overrides */
+
+.site-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding-top: 8px;
+}
+.logo-link {
+    width: 200px;
+    height: auto;
+}
+.logo-img {
+    max-height: 365px;
+    height: auto;
+}
+.nk-footer-copyright a > img {
+    width: 220px;
+    height: auto;
+}
+
+/*
+Banner
+*/
+.home-banner {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 100px 20px;
+    color: #fff;
+    text-align: center;
+}
+.home-banner-with-bg {
+    height: 850px;
+}
+.default-banner {
+    background-color: #333; /* Fallback background color */
+}
+.home-banner .banner-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+.home-banner h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+.home-banner p {
+    font-size: 1.2em;
+    margin-bottom: 20px;
+}
+.home-banner .banner-button {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #0073aa;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.home-banner .banner-button:hover {
+    background-color: #005177;
+}
+.nk-block-title {
+    font-size: 50px;
+}
+.page-banner {
+    height: 400px;
+    display: inherit;
+    align-items: center;
+}
+.page-banner .banner-content {
+    width: 100%;
+}
+
+/*
+Swiper Slide
+*/
+.features-section {
+    background-color: #FBB400;
+    padding: 88px;
+    max-height: 940px;
+}
+#featuresSec {
+    position: relative;
+}
+.swiper-container {
+    width: 100%;
+    max-width: 1460px;
+    overflow: hidden;
+}
+#featuresSec .swiper-pagination-bullet {
+    width: 60px;
+    /* height: 5px; */
+    height: 8px;
+    background: transparent;
+    opacity: 1;
+    border-radius: 0;
+    transition: background-color 0.3s;
+    border: 1px solid #fff;
+}
+#featuresSec .swiper-pagination-bullet-active {
+    background: #fff;
+}
+
+.showcase-section {
+    height: 817px;
+}
+.video-section {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+    /* text-align: center; */
+}
+.video-section div:not(.content, .col-lg-6, .video-container) {
+    height: 100%;
+}
+.video-content {
+    position: relative;
+    z-index: 1;
+}
+.play-button {
+    background-color: transparent;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    width: 100px;
+    height: 100px;
+}
+.video-container {
+    position: absolute;
+    height: 817px;
+    overflow: hidden;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.slide-content h1,
+.slide-content h2,
+.slide-content h3,
+.slide-content h4,
+.slide-content h5 {
+    font-weight: normal;
+}
+.slide-content-overline {
+    font-size: 22px;
+}
+.slide-image {
+    width: 280px;
+    height: 443px;
+}
+.slide-image img {
+    height: auto;
+}
+@media (max-width: 991.98px) {
+    .slide-image-wrapper {
+        display: flex;
+        justify-content: center;
+    }
+    .slide-image {
+        /*transform: translateX(50%);*/
+        padding-top: 40px;
+    }
+}
+@media (min-width: 992px) {
+    .slide-content {
+        max-width: 400px;
+    }
+    .slide-image {
+        /* width: 560px;
+        height: 751px; */
+        width: 480px;
+        height: 643px;
+    }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+    .slide-image img {
+        transform: translateX(10%);
+    }
+}
+@media (min-width: 1200px) and (max-width: 1539.98px) {
+    .slide-image img {
+        transform: translateX(15%);
+    }
+}
+@media (min-width: 1200px) {
+    .swiper-horizontal>.swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal, .swiper-pagination-custom, .swiper-pagination-fraction {
+        bottom: var(--swiper-pagination-bottom, 24px)!important;
+    }
+}
+@media (min-width: 1540px) {
+    .slide-image img {
+        transform: translateX(50%);
+    }
+}
+/*
+Showcase Section
+*/
+.showcase-section .content h3 {
+    font-weight: normal;
+}
+.cta-footer .cta-wrapper {
+    /*width: 250px;*/
+    /*height: auto;*/
+    width: 200px;
+    height: 60px;
+}
+.cta-footer .nk-block .col {
+    display: inherit;
+    justify-content: center;
+}
+
+@media (min-width: 1024px) {
+    .showcase-section .content {
+        width: 50%;
+    }
+}
