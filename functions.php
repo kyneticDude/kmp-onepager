@@ -151,6 +151,7 @@ function livi_scripts() {
 
 	wp_enqueue_script( 'bundle', get_template_directory_uri() . '/assets/js/bundle.js', array( 'jquery' ), 1.1, true);
 	wp_enqueue_script( 'scripts', get_template_directory_uri() . '/assets/js/scripts.js', array( 'jquery' ), 1.1, true);
+	wp_enqueue_script('active-navigation', get_template_directory_uri() . '/assets/js/active-navigation.js', array('jquery'), '1.0.0', true);
 	wp_enqueue_script('swiper', 'https://unpkg.com/swiper/swiper-bundle.min.js', array(), null, true);
 	wp_enqueue_script( 'custom-scripts', get_template_directory_uri() . '/assets/js/custom.js', array( 'jquery', 'swiper' ), null, true);
 
@@ -223,32 +224,48 @@ function add_my_tickets_link($items, $args) {
 add_filter('wp_nav_menu_items', 'add_my_tickets_link', 10, 2);
 
 /**
- * Active class control for Nav Menu
+ * Override WordPress's current-menu-item class to fix the home link always being active
  */
-function remove_default_active_class($classes, $item) {
-    // Remove the default 'current-menu-item' class
-    $classes = array_diff($classes, array('current-menu-item'));
+function fix_menu_active_classes($classes, $item) {
+    // First, remove WordPress default active classes
+    $classes = array_diff($classes, array('current-menu-item', 'current_page_item', 'current-menu-ancestor', 'current-page-ancestor'));
 
-    // Custom logic to add 'active' class
-    global $wp;
-    $current_url = home_url(add_query_arg(array(), $wp->request));
-    $menu_url = $item->url;
+    // If this is the home link
+    $is_home_link = rtrim($item->url, '/') == home_url() || rtrim($item->url, '/') == home_url('/');
 
-    // Apply 'active' class to the current menu item
-    if ($current_url == $menu_url) {
-        $classes[] = 'active';
-    }
+    if ($is_home_link) {
+        // Only mark home as active if we're on the home page AND there's no hash in the URL
+        if ((is_front_page() || is_home()) && !isset($_SERVER['QUERY_STRING']) && !strpos($_SERVER['REQUEST_URI'], '#')) {
+            $classes[] = 'active';
+            $classes[] = 'current-page';
+        }
+    } else {
+        // Handle regular pages - compare current URL with menu item URL
+        $current_url = rtrim(home_url(add_query_arg(array(), isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '')), '/');
+        $item_url = rtrim($item->url, '/');
 
-    // Check for one-page sections (e.g., #section)
-    if (strpos($menu_url, '#') !== false && strpos($current_url, $menu_url) !== false) {
-        $classes[] = 'active';
+        // Only exact matches get the active class
+        if ($current_url == $item_url) {
+            $classes[] = 'active';
+            $classes[] = 'current-page';
+        }
     }
 
     return $classes;
 }
-add_filter('nav_menu_css_class', 'remove_default_active_class', 10, 2);
+// Using high priority (20) to make sure it runs after other class filters
+add_filter('nav_menu_css_class', 'fix_menu_active_classes', 20, 2);
 
-
+/**
+ * Add body class if we have hash in URL to help with JS targeting
+ */
+function add_hash_body_class($classes) {
+    if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '#') !== false) {
+        $classes[] = 'has-hash-url';
+    }
+    return $classes;
+}
+add_filter('body_class', 'add_hash_body_class');
 
 /**
  * Implement the Custom Header feature.
