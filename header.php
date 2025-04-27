@@ -27,7 +27,7 @@
 
 	<header id="masthead" class="nk-header nk-header-fluid is-light site-header">
 		<div class="container">
-			<div class="nk-header-wrap justify-content-xl-between">
+			<div class="nk-header-wrap justify-content-lg-between">
 				<div class="nk-menu-trigger me-sm-2 d-lg-none">
 					<button class="nk-nav-toggle nk-quick-nav-icon menu-toggle" aria-controls="primary-menu" aria-expanded="false" data-target="headerNav"><em class="icon ni ni-menu"></em></button>
 				</div>
