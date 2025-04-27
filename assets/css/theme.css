@@ -26,6 +26,7 @@ Navigation
 }
 .nk-header {
     border-bottom-color: transparent;
+    transition: all 0.3s ease-in-out;
 }
 #wpas_ticketlist.wpas-table {
     display: table;
@@ -42,6 +43,7 @@ Navigation
 .logo-link {
     width: 200px;
     height: auto;
+    transition: all 0.3s ease-in-out;
 }
 .logo-img {
     max-height: 365px;
@@ -51,7 +53,9 @@ Navigation
     width: 220px;
     height: auto;
 }
-
+.nk-menu-main .nk-menu-item.nk-logout_link > .nk-menu-link {
+    color: #fff;
+}
 /*
 Banner
 */
@@ -203,7 +207,8 @@ Swiper Slide
     .home-banner-with-bg {
         height: 450px;
     }
-    .nk-menu-main .nk-menu-link {
+    .nk-menu-main .nk-menu-link,
+    .nk-menu-main .nk-menu-item.nk-logout_link > .nk-menu-link {
         color: #3B6758;
     }
     #site-navigation:after {
@@ -271,5 +276,40 @@ Showcase Section
 @media (min-width: 1024px) {
     .showcase-section .content {
         width: 50%;
+    }
+}
+
+/* Styles when scrolled */
+.navbar-scroll-active {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1030;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.logo-scroll-active {
+    max-width: 150px !important;
+    height: auto;
+}
+
+/* Adjust padding when scrolled to maintain proper layout */
+.navbar-scroll-active .nk-header-wrap {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+/* Mobile menu adjustments when header is fixed */
+@media (max-width: 991px) {
+    .navbar-scroll-active .nk-quick-nav-icon {
+        border: 1px solid #3b6758;
+        color: #3b6758;
+    }
+    .navbar-scroll-active .nk-header-brand {
+        padding-top: 0;
+        padding-bottom: 0;
     }
 }
