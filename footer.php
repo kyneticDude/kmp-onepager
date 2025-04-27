@@ -20,18 +20,18 @@
 			</div>
 			<div class="nk-block mt-2 mt-md-5">
 				<div class="row g-gs">
-					<div class="col-lg-4 offset-lg-4">
+					<div class="col-md-8 offset-md-2 col-lg-4 offset-lg-4">
 						<div class="row">
-							<div class="col-md-6 mb-3 mb-md-0">
+							<div class="col-md-6 mb-3 mb-md-0 d-flex justify-content-center">
 								<div class="cta-wrapper">
-                                    <a href="#">
+                                    <a href="<?php echo esc_url( __( 'https://apps.apple.com/za/app/livi-lemphakatsi/id6737979080', 'livi-app-apple-store-link' ) ); ?>" target="_blank">
 									    <img src="<?php echo get_theme_file_uri( 'assets/images/cta-apple-store-icon@2x.png' ); ?>" alt="Google play store icon" class="img-fluid">
 									</a>
 								</div>
 							</div>
-							<div class="col-md-6">
+							<div class="col-md-6 d-flex justify-content-center">
 								<div class="cta-wrapper">
-                                    <a href="#">
+                                    <a href="<?php echo esc_url( __( 'https://play.google.com/store/apps/details?id=com.snl.cogta', 'livi-google-play-store-link' ) ); ?>" target="_blank">
 									    <img src="<?php echo get_theme_file_uri( 'assets/images/cta-google-play-store-icon@2x.png' ); ?>" alt="Apple Store icon" class="img-fluid">
 									</a>
 								</div>
