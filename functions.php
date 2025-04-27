@@ -225,10 +225,24 @@ add_filter('wp_nav_menu_items', 'add_my_tickets_link', 10, 2);
 
 /**
  * Override WordPress's current-menu-item class to fix the home link always being active
+ * and provide special handling for ticket/support pages
  */
 function fix_menu_active_classes($classes, $item) {
     // First, remove WordPress default active classes
     $classes = array_diff($classes, array('current-menu-item', 'current_page_item', 'current-menu-ancestor', 'current-page-ancestor'));
+
+    // Special handling for ticket/support pages
+    $is_ticket_link = strpos($item->url, '/submit-ticket') !== false;
+    $on_ticket_page = isset($_SERVER['REQUEST_URI']) &&
+                     (strpos($_SERVER['REQUEST_URI'], '/ticket') !== false ||
+                      preg_match('/-ticket/', $_SERVER['REQUEST_URI']));
+
+    if ($is_ticket_link && $on_ticket_page) {
+        // If this is the support/ticket link and we're on any ticket page
+        $classes[] = 'active';
+        $classes[] = 'current-page';
+        return $classes;
+    }
 
     // If this is the home link
     $is_home_link = rtrim($item->url, '/') == home_url() || rtrim($item->url, '/') == home_url('/');
@@ -257,6 +271,26 @@ function fix_menu_active_classes($classes, $item) {
 add_filter('nav_menu_css_class', 'fix_menu_active_classes', 20, 2);
 
 /**
+ * Add body classes for special page types to help with JS targeting
+ */
+function add_special_body_classes($classes) {
+    // Add class for pages with hash in URL
+    if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '#') !== false) {
+        $classes[] = 'has-hash-url';
+    }
+
+    // Add class for ticket-related pages
+    if (isset($_SERVER['REQUEST_URI']) &&
+       (strpos($_SERVER['REQUEST_URI'], '/ticket') !== false ||
+        preg_match('/-ticket/', $_SERVER['REQUEST_URI']))) {
+        $classes[] = 'ticket-page';
+    }
+
+    return $classes;
+}
+add_filter('body_class', 'add_special_body_classes');
+
+/**
  * Add body class if we have hash in URL to help with JS targeting
  */
 function add_hash_body_class($classes) {
@@ -266,6 +300,17 @@ function add_hash_body_class($classes) {
     return $classes;
 }
 add_filter('body_class', 'add_hash_body_class');
+
+/**
+ * Add body class for ticket pages
+ */
+function add_ticket_body_class($classes) {
+    if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '-ticket') !== false) {
+        $classes[] = 'ticket-page';
+    }
+    return $classes;
+}
+add_filter('body_class', 'add_ticket_body_class');
 
 /**
  * Implement the Custom Header feature.

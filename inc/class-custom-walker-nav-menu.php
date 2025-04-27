@@ -19,6 +19,12 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
         // Check if this is an in-page link
         $is_hash_link = strpos($item->url, '#') !== false && substr($item->url, -1) !== '#';
 
+        // Special handling for ticket/support pages
+        $is_ticket_link = strpos($item->url, '/submit-ticket') !== false;
+        $on_ticket_page = isset($_SERVER['REQUEST_URI']) &&
+                         (strpos($_SERVER['REQUEST_URI'], '/ticket') !== false ||
+                          preg_match('/-ticket/', $_SERVER['REQUEST_URI']));
+
         if ($is_hash_link) {
             // For in-page links, only add active if hash matches current URL hash
             if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '#') !== false) {
@@ -29,6 +35,9 @@ class Custom_Walker_Nav_Menu extends Walker_Nav_Menu {
                     $is_active = true;
                 }
             }
+        } elseif ($is_ticket_link && $on_ticket_page) {
+            // If this is the support/ticket link and we're on any ticket page
+            $is_active = true;
         } else {
             // For regular page links, check if the URL matches current URL
             // First remove any trailing slashes for consistent comparison

@@ -186,7 +186,6 @@ Swiper Slide
 }
 .slide-image {
     width: 280px;
-    height: 443px;
 }
 .slide-image img {
     height: auto;
@@ -199,6 +198,26 @@ Swiper Slide
     .slide-image {
         /*transform: translateX(50%);*/
         padding-top: 40px;
+        max-height: 443px;
+    }
+    .home-banner-with-bg {
+        height: 450px;
+    }
+    .nk-menu-main .nk-menu-link {
+        color: #3B6758;
+    }
+    #site-navigation:after {
+        content: 'Livi Lemphakatsi';
+        font-family: inherit;
+        font-weight: bold;
+        color: #3b6758;
+        top: 0;
+        left: 0;
+        position: absolute;
+        font-size: 24px;
+        background: #FBB400;
+        padding: 8px 16px;
+        width: 100%;
     }
 }
 @media (min-width: 992px) {

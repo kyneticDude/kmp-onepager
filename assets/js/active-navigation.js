@@ -10,6 +10,16 @@ jQuery(document).ready(function($) {
         homeMenuItem.removeClass('active current-page');
     }
 
+    // Handle special case for ticket pages - ensure support/ticket link is active
+    if (window.location.pathname.indexOf('/ticket') !== -1 ||
+        window.location.pathname.match(/-ticket/)) {
+        // Remove active class from all menu items including home
+        $('.nk-menu-main .nk-menu-item').removeClass('active current-page');
+
+        // Find the submit-ticket/support link and make it active
+        $('.nk-menu-main .nk-menu-link[href*="submit-ticket"]').closest('.nk-menu-item').addClass('active current-page');
+    }
+
     // Function to handle in-page navigation menu highlighting
     function updateActiveMenuItems() {
         // Only run this on pages with hash navigation
@@ -55,6 +65,12 @@ jQuery(document).ready(function($) {
 
     // Handle scroll events (for in-page navigation)
     $(window).on('scroll', function() {
+        // Don't run on ticket pages
+        if (window.location.pathname.indexOf('/ticket') !== -1 ||
+            window.location.pathname.match(/-ticket/)) {
+            return;
+        }
+
         // Update active menu items for in-page navigation
         updateActiveMenuItems();
     });
@@ -96,18 +112,29 @@ jQuery(document).ready(function($) {
     // Check if we need to set an active item based on the last clicked link
     var lastClickedLink = localStorage.getItem('lastClickedLink');
     if (lastClickedLink && window.location.href.includes(lastClickedLink)) {
-        // Remove active class from all menu items including home
-        $('.nk-menu-main .nk-menu-item').removeClass('active current-page');
+        // Special case for ticket pages - don't rely solely on last clicked link
+        if (window.location.pathname.indexOf('/ticket') !== -1 ||
+            window.location.pathname.match(/-ticket/)) {
+            // Find the submit-ticket/support link and make it active
+            $('.nk-menu-main .nk-menu-link[href*="submit-ticket"]').closest('.nk-menu-item').addClass('active current-page');
+        } else {
+            // Remove active class from all menu items including home
+            $('.nk-menu-main .nk-menu-item').removeClass('active current-page');
 
-        // Add active class to the menu item matching the last clicked link
-        $('.nk-menu-main .nk-menu-link[href="' + lastClickedLink + '"]').closest('.nk-menu-item').addClass('active');
+            // Add active class to the menu item matching the last clicked link
+            $('.nk-menu-main .nk-menu-link[href="' + lastClickedLink + '"]').closest('.nk-menu-item').addClass('active');
+        }
 
         // Clear the stored link
         localStorage.removeItem('lastClickedLink');
     }
 
     // Run once on page load to set initial state
-    updateActiveMenuItems();
+    // Don't run on ticket pages as they have their own handling
+    if (!(window.location.pathname.indexOf('/ticket') !== -1 ||
+        window.location.pathname.match(/-ticket/))) {
+        updateActiveMenuItems();
+    }
 
     // Handle page load with hash in URL
     if (window.location.hash && $(window.location.hash).length) {
@@ -123,7 +150,7 @@ jQuery(document).ready(function($) {
 
             // Scroll to the section
             $('html, body').animate({
-                scrollTop: $(hash).offset().top - navbarHeight
+                scrollPosition: $(hash).offset().top - navbarHeight
             }, 500);
         }, 300);
     }
