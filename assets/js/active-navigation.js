@@ -1,6 +1,7 @@
 jQuery(document).ready(function($) {
     // Configuration
     var navbarHeight = $('.nk-header').outerHeight();
+    var mobileMenuToggle = $('.nk-nav-toggle');
 
     // Fix for initial page load - remove active class from home if not on home page
     // or if we have a hash in the URL (meaning we're targeting a specific section)
@@ -63,6 +64,26 @@ jQuery(document).ready(function($) {
         }
     }
 
+    // Function to close mobile menu
+    function closeMobileMenu() {
+        // Check if we're in mobile view
+        if ($(window).width() < 992) { // Adjust this breakpoint to match your theme
+            // Trigger the mobile menu toggle to close it
+            if ($('body').hasClass('mobile-menu-open') || $('.nk-header-menu').hasClass('mobile-menu')) {
+                mobileMenuToggle.trigger('click');
+
+                // Additional class cleanup if needed
+                $('body').removeClass('mobile-menu-open');
+                $('.nk-header-menu').removeClass('mobile-menu');
+
+                // If using NioApp framework's toggle
+                if (typeof NioApp !== 'undefined' && NioApp.Toggle && NioApp.Toggle.removed) {
+                    NioApp.Toggle.removed(mobileMenuToggle.data('target'));
+                }
+            }
+        }
+    }
+
     // Handle scroll events (for in-page navigation)
     $(window).on('scroll', function() {
         // Don't run on ticket pages
@@ -88,6 +109,9 @@ jQuery(document).ready(function($) {
             // Add active class to clicked menu item
             $(this).closest('.nk-menu-item').addClass('active');
 
+            // Close mobile menu before scrolling
+            closeMobileMenu();
+
             // Smooth scroll to target
             $('html, body').animate({
                 scrollTop: $(target).offset().top - navbarHeight
@@ -107,6 +131,9 @@ jQuery(document).ready(function($) {
         // This will run before the page actually changes
         // Store the clicked element's href in localStorage to use on the next page
         localStorage.setItem('lastClickedLink', $(this).attr('href'));
+
+        // For regular links in mobile view, we don't need to close the menu manually
+        // as the page will navigate away and reload
     });
 
     // Check if we need to set an active item based on the last clicked link
@@ -150,7 +177,7 @@ jQuery(document).ready(function($) {
 
             // Scroll to the section
             $('html, body').animate({
-                scrollPosition: $(hash).offset().top - navbarHeight
+                scrollTop: $(hash).offset().top - navbarHeight
             }, 500);
         }, 300);
     }

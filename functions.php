@@ -152,6 +152,7 @@ function livi_scripts() {
 	wp_enqueue_script( 'bundle', get_template_directory_uri() . '/assets/js/bundle.js', array( 'jquery' ), 1.1, true);
 	wp_enqueue_script( 'scripts', get_template_directory_uri() . '/assets/js/scripts.js', array( 'jquery' ), 1.1, true);
 	wp_enqueue_script('active-navigation', get_template_directory_uri() . '/assets/js/active-navigation.js', array('jquery'), '1.0.0', true);
+	wp_enqueue_script('mobile-scroll-effects', get_template_directory_uri() . '/assets/js/mobile-scroll-effects.js', array('jquery'), '1.0.0', true);
 	wp_enqueue_script('swiper', 'https://unpkg.com/swiper/swiper-bundle.min.js', array(), null, true);
 	wp_enqueue_script( 'custom-scripts', get_template_directory_uri() . '/assets/js/custom.js', array( 'jquery', 'swiper' ), null, true);
 
@@ -198,6 +199,62 @@ function custom_theme_save_video_meta_box_data($post_id) {
 }
 
 add_action('save_post', 'custom_theme_save_video_meta_box_data');
+
+/**
+ * Change "Support" to "My Support" in the navigation when user is logged in
+ */
+function modify_support_menu_item($items, $args) {
+    // Only target the main navigation menu
+    if ($args->theme_location !== 'menu-1') {
+        return $items;
+    }
+
+    // Check if user is logged in
+    if (is_user_logged_in()) {
+        // Find the Support link in the menu HTML and replace its text
+        // This uses regular expression to target only the text within the Support link
+        $items = preg_replace(
+            '/<a([^>]*href=["\'][^"\']*submit-ticket[^"\']*["\'][^>]*)>(.*?)Support(.*?)<\/a>/i',
+            '<a$1>$2My Support$3</a>',
+            $items
+        );
+    }
+
+    return $items;
+}
+add_filter('wp_nav_menu_items', 'modify_support_menu_item', 20, 2);
+
+/**
+ * Add logout link to the menu for logged-in users
+ */
+function add_logout_link($items, $args) {
+    // Only target the main navigation menu
+    if ($args->theme_location !== 'menu-1') {
+        return $items;
+    }
+
+    // Check if user is logged in
+    if (is_user_logged_in()) {
+        // Get the URL for the submit-ticket page to redirect after logout
+        $submit_ticket_url = site_url('/submit-ticket/');
+
+        // Create logout URL with redirect
+        $logout_url = wp_logout_url($submit_ticket_url);
+
+        // Create the logout link with the same structure as other menu items
+        $logout_link = '<li class="nk-menu-item nk-logout_link">';
+        $logout_link .= '<a href="' . esc_url($logout_url) . '" class="nk-menu-link">';
+        $logout_link .= '<span class="nk-menu-text">Logout</span>';
+        $logout_link .= '</a>';
+        $logout_link .= '</li>';
+
+        // Append the logout link to the menu
+        $items .= $logout_link;
+    }
+
+    return $items;
+}
+add_filter('wp_nav_menu_items', 'add_logout_link', 99, 2);
 
 /**
  * Hide admin bar from logged in users except for Admins
