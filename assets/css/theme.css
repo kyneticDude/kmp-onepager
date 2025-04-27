@@ -19,6 +19,17 @@ Navigation
     float: none;
     width: 100%;
 }
+.nk-quick-nav-icon {
+    background: transparent;
+    border: 1px solid #fff;
+    color: #fff;
+}
+.nk-header {
+    border-bottom-color: transparent;
+}
+#wpas_ticketlist.wpas-table {
+    display: table;
+}
 /* end Overrides */
 
 .site-header {
