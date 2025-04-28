@@ -155,7 +155,8 @@ Swiper Slide
     position: relative;
     z-index: 1;
 }
-.play-button {
+.play-button,
+.play-button-deactivated {
     background-color: transparent;
     padding: 0;
     border: none;

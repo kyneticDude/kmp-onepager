@@ -119,7 +119,7 @@
                             <div class="row align-items-center">
                                 <div class="col-lg-6">
                                     <!--div class="video-content"-->
-                                        <button class="play-button">
+                                        <button class="play-button-deactivated">
                                             <img src="<?php echo get_theme_file_uri( 'assets/images/livi-play-icon-blue.png' ); ?>">
                                         </button>
                                         <h2 class="nk-block-title"><?php echo esc_html('Play Video'); ?></h2>
