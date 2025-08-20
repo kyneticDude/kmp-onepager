@@ -52,7 +52,7 @@
 				$footer_logo = get_theme_mod('footer_logo');
 				if ($footer_logo) : ?>
 					<a href="<?php echo esc_url( __( 'https://cogta.mpg.gov.za/', 'livi' ) ); ?>" target="_blank">
-						<img src="<?php echo esc_url($footer_logo); ?>" alt="Cogta mpumalnga logo">
+						<img src="<?php echo esc_url('https://livimphakthi:8890/wp-content/uploads/2025/04/coghsta-logo-new.jpg'); ?>" alt="Cogta mpumalnga logo">
 					</a>
 				<?php else : ?>
 					<a href="<?php echo esc_url(home_url('/')); ?>" rel="home"><?php bloginfo('name'); ?></a>
